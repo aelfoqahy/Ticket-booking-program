@@ -24,7 +24,7 @@ elif 18 <= age < 21:
     if movie_time == 'Evening':
         print(f"{name} not eligible for an evening ticket.")
     else:
-        print(f"{name} can purchase a ticket.")
+        print(f"{name} can purchase an evening ticket.")
 else:
     print(f"{name} can purchase any type of ticket.")
 
