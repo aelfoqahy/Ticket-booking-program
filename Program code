@@ -1,9 +1,10 @@
-# If the person is under 18 years old, they are not eligible to purchase a ticket. If they are between 18 and 21 years old/
-# , they can purchase a regular ticket but not an evening ticket. and if they are 21 years old or older/
-# , they can purchase any type of ticket.
+''' If the person is under 18 years old, they are not eligible to purchase a ticket.
+If they are between 18 and 21 years old, they can purchase a regular ticket but not an evening ticket.
+if they are 21 years old or older, they can purchase any type of ticket.'''
 
-# If the person is a member and chooses a 'Regular' seat, then no service fee is applied, if they choose a 'Premium' seat
-# , they get a 10% discount on the final price, and if they choose a VIP seat, they get a 20% discount on the final price.
+''' If the person "is a member" and chooses a 'Regular' seat, then no service fee is applied.
+if they choose a 'Premium' seat, they get a 10% discount on the final price.
+if they choose a VIP seat, they get a 20% discount on the final price.'''
 
 
 name = 'Abdelaziz'
@@ -11,37 +12,39 @@ age = 25
 ticket_base_price = 21
 service_fee = 5
 is_member = True
-regular_seat = ticket_base_price
-vip_seat = (ticket_base_price * 2)
-premium_seat = (ticket_base_price * 1.5)
-seat_type = 'Premium'
-movie_time = 'Evening'
+regular_seat = False
+premium_seat = False
+vip_seat = True
+regular_seat_price = ticket_base_price
+vip_seat_price = (ticket_base_price * 2)
+premium_seat_price = (ticket_base_price * 1.5)
+evening_time = True
 
 
 if age < 18:
     print(f"{name} is not eligible to purchase a ticket.")
 elif 18 <= age < 21:
-    if movie_time == 'Evening':
+    if evening_time:
         print(f"{name} not eligible for an evening ticket.")
     else:
         print(f"{name} can purchase an evening ticket.")
 else:
     print(f"{name} can purchase any type of ticket.")
 
-if (18 <= age < 21 and movie_time != 'Evening') or (age >= 21):
-      if seat_type == 'Regular' and is_member:
-        final_price = regular_seat #no service fee for members
-      elif seat_type == 'VIP' and is_member:
-        final_price = (vip_seat + service_fee) * 0.8 #20% discount for VIP seats for members
-      elif seat_type == 'VIP' and not is_member:
-        final_price = (vip_seat + service_fee)
-      elif seat_type == 'Premium' and is_member:
-        final_price = (premium_seat + service_fee) * 0.9 #10% discount for Premium seats for members
-      elif seat_type == 'Premium' and not is_member:
-        final_price = (premium_seat + service_fee)
+if (18 <= age < 21 and not evening_time) or (age >= 21):
+      if regular_seat and is_member:
+        final_price = regular_seat_price #no service fee for members
+      elif premium_seat and is_member:
+        final_price = (premium_seat_price + service_fee) * 0.9 #10% discount for Premium seats for members
+      elif premium_seat and not is_member:
+        final_price = (premium_seat_price + service_fee)
+      elif vip_seat and is_member:
+        final_price = (vip_seat_price + service_fee) * 0.8 #20% discount for VIP seats for members
+      elif vip_seat and not is_member:
+        final_price = (vip_seat_price + service_fee)
       else:
         final_price = ticket_base_price + service_fee
-      print(f"{name} can purchase a \"{seat_type}\" seat for: ${round(final_price, 2)}.")
+      print(f"{name} can purchase seat for: ${round(final_price, 2)}.")
 else:
     print(f'Price: Not Eligible')
 
